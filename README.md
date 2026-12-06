@@ -14,7 +14,7 @@ All PS4 editions of Just Dance (`Just Dance 2014` through `Just Dance 2022`) inc
 3. Emulates up to **4 PlayStation Move controllers** in real time from **3 simultaneous input sources**:
    - **Switch Joy-Con via Python Bridge (`tools/joycon_bridge.py`)**: reads 1 to 4 Joy-Cons (Left or Right) over Bluetooth HID, converts IMU axes to the PS Move coordinate frame, maps the analog stick to D-Pad navigation, and streams 36-byte `JDM1` UDP packets (port `9052`).
    - **Switch Joy-Con or Smartphone via BetterJoy / DSU (Cemuhook)**: natively compatible with the `DSUS`/`DSUC` v1001 protocol (Windows/Linux/Android/iOS).
-   - **Smartphone via Built-in Web UI (`http://PS5_IP:8080`)**: embedded HTTP server inside the PS5 payload featuring a bilingual (**EN / PT-BR**) mobile controller UI with live accelerometer readout, sensitivity control, dance simulation pad, and full D-Pad/PlayStation menu navigation buttons.
+   - **Smartphone via Built-in Web UI (`https://PS5_IP:8443`, iPhone and Android)**: embedded HTTP + HTTPS server inside the PS5 payload featuring a bilingual (**EN / PT-BR**) mobile controller UI with live accelerometer readout, sensitivity control, dance simulation pad, and full D-Pad/PlayStation menu navigation buttons.
 
 ---
 
@@ -59,14 +59,16 @@ All PS4 editions of Just Dance (`Just Dance 2014` through `Just Dance 2022`) inc
 - **On PC (BetterJoy / joycond-cemuhook)**: In `/data/PS5JustDance/config.ini` on the PS5, set `dsu_server_ip = YOUR_PC_IP`. The PS5 will automatically subscribe to port `26760` and map up to 4 Joy-Cons.
 - **On Smartphone (MotionSource / DSUController)**: Point the app's UDP output to `PS5_IP` on port `9052`.
 
-### Option 3: Smartphone via Built-in Web UI (`http://PS5_IP:8080`)
+### Option 3: Smartphone via Built-in Web UI (iPhone and Android)
 
-1. Open `http://PS5_IP:8080` in your phone's browser.
+1. Open `https://PS5_IP:8443` in your phone's browser. The certificate is self-signed, so accept the browser warning once (Safari: *Show Details*, then *visit this website*. Chrome: *Advanced*, then *Proceed*).
 2. Use the top-right **PT-BR / EN** button to switch the UI language at any time.
-3. Select **Player 1..4** and tap **ENABLE SENSORS**.
-4. **Unlocking Accelerometer over HTTP**:
-   - Mobile browsers block `DeviceMotionEvent` on plain `http://` origins by default.
-   - **On Android (Chrome)**: Open `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, add `http://PS5_IP:8080`, set it to **Enabled**, and relaunch Chrome.
+3. Select **Player 1..4** and tap **ENABLE SENSORS**. On iPhone, Safari asks for access to motion data: tap **Allow**. The badge turns to **IMU Active (60Hz)** and the X / Y / Z readout follows the phone.
+4. On the Just Dance controller selection screen, choose **PS Move**, not the smartphone app option (that one only looks for Ubisoft's Just Dance Controller app). Then tap **HOLD: MOVE + TRIGGER (T)** on the page to join.
+
+**Why HTTPS**: mobile browsers only expose `DeviceMotionEvent` on secure pages.
+- **iPhone (Safari)** has no way around this, so it needs `https://PS5_IP:8443`.
+- **Android (Chrome)** works over HTTPS too. The plain `http://PS5_IP:8080` page also works after you open `chrome://flags/#unsafely-treat-insecure-origin-as-secure`, add `http://PS5_IP:8080`, set it to **Enabled**, and relaunch Chrome.
 
 ---
 
@@ -75,9 +77,11 @@ All PS4 editions of Just Dance (`Just Dance 2014` through `Just Dance 2022`) inc
 ```sh
 export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk   # or automatically uses ../.deps/sdk/ps5-payload-sdk
 make        # builds build/stub.bin and PS5JustDance.elf
-make test   # runs host unit tests (protocols, freestanding stub, and config/SFO parser)
+make test   # runs host unit tests (protocols, freestanding stub, config/SFO parser, HTTP/HTTPS listeners)
 make clean
 ```
+
+The first build also needs `openssl` and `xxd`: it generates a self-signed ECDSA P-256 certificate into `tls/` and embeds it in the ELF. Delete `tls/` to get a new one. TLS comes from the vendored BearSSL 0.6 in `third_party/bearssl` (MIT).
 
 ## License
 
