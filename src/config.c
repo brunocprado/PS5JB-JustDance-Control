@@ -50,6 +50,7 @@ static void config_defaults(config_t *cfg) {
     cfg->poll_ms = 1000;
     cfg->udp_port = JDM_DEFAULT_PORT;
     cfg->web_port = JDM_WEB_PORT;
+    cfg->https_port = JDM_HTTPS_PORT;
     cfg->dsu_port = DSU_DEFAULT_PORT;
     cfg->controller_timeout_ms = 5000;
     cfg->accel_scale = 1.0f;
@@ -98,6 +99,10 @@ void config_parse(config_t *cfg, const char *text) {
             int port = atoi(value);
             if (port >= 0 && port <= 65535)
                 cfg->web_port = port;
+        } else if (!strcasecmp(key, "https_port")) {
+            int port = atoi(value);
+            if (port >= 0 && port <= 65535)
+                cfg->https_port = port;
         } else if (!strcasecmp(key, "dsu_port")) {
             int port = atoi(value);
             if (port > 0 && port <= 65535)

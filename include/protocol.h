@@ -21,6 +21,7 @@
 #define JDM_UDP_MAGIC       0x314D444Au /* "JDM1" little-endian */
 #define JDM_DEFAULT_PORT    9052
 #define JDM_WEB_PORT        8080
+#define JDM_HTTPS_PORT      8443
 #define DSU_DEFAULT_PORT    26760
 
 /* Device orientation / source flags in jdm_packet_t::source_flags */

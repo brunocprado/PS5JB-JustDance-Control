@@ -23,6 +23,7 @@ typedef struct config {
     int poll_ms;                /* process polling interval while idle (ms) */
     int udp_port;               /* UDP port for JDM1 / DSU / JSON packets (default 9052) */
     int web_port;               /* HTTP port for the smartphone web controller (default 8080, 0 = off) */
+    int https_port;             /* HTTPS port for the same web controller (default 8443, 0 = off) */
     int dsu_port;               /* Remote DSU server port when dsu_server_ip is set (default 26760) */
     int controller_timeout_ms;  /* disconnect virtual slot after inactivity (default 5000 ms) */
     float accel_scale;          /* accelerometer multiplier for scoring sensitivity (default 1.0) */

@@ -19,6 +19,10 @@ udp_port = 9052
 # Built-in HTTP port for the Smartphone Web Controller (default: 8080, 0 = disabled)
 web_port = 8080
 
+# Built-in HTTPS port for the same Web Controller, self-signed certificate (default: 8443, 0 = disabled).
+# Phone browsers only expose motion sensors on https:// pages.
+https_port = 8443
+
 # Optional: IP of a PC or Android running BetterJoy / joycond-cemuhook / DSUController.
 # When set, PS5JustDance automatically subscribes to that DSU server on dsu_port (26760).
 # dsu_server_ip = 192.168.1.50

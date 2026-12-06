@@ -50,6 +50,7 @@ static void test_config(void) {
                  "passthrough_real = 0\n"
                  "udp_port = 9999\n"
                  "web_port = 8081\n"
+                 "https_port = 8444\n"
                  "dsu_server_ip = 192.168.1.50\n"
                  "dsu_port = 26760\n"
                  "accel_scale = 1.25\n"
@@ -59,6 +60,7 @@ static void test_config(void) {
     CHECK_EQ((cfg.stub_flags & STUB_FLAG_PASSTHROUGH_REAL) != 0, 0, "passthrough_real cleared");
     CHECK_EQ(cfg.udp_port, 9999, "udp_port");
     CHECK_EQ(cfg.web_port, 8081, "web_port");
+    CHECK_EQ(cfg.https_port, 8444, "https_port");
     CHECK_EQ(strcmp(cfg.dsu_server_ip, "192.168.1.50"), 0, "dsu_server_ip");
     CHECK_EQ(strcmp(cfg.extra_title_id, "CUSA88888"), 0, "extra_title_id");
     CHECK_EQ((int)(cfg.accel_scale * 100.0f), 125, "accel_scale");

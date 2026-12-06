@@ -1,7 +1,7 @@
 /*
     net.h - PS5JustDance
     UDP motion receiver (JDM1 / Cemuhook DSU / JSON), DSU client keepalive,
-    and embedded HTTP Smartphone Web Controller server.
+    and embedded HTTP + HTTPS Smartphone Web Controller server.
 
     Licensed under the GNU Lesser General Public License version 2.1, or later.
 */
@@ -15,7 +15,7 @@
 #include "config.h"
 #include "stub_abi.h"
 
-/* Starts the background UDP + HTTP receiver thread. Returns 0 on success. */
+/* Starts the background UDP + HTTP + HTTPS receiver thread. Returns 0 on success. */
 int net_start(const config_t *cfg);
 
 /* Stops the background network thread and closes sockets. */
